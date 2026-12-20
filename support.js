@@ -79,6 +79,12 @@
         el.addEventListener('mouseleave', () => { el.setAttribute('style', el.dataset.prevStyle || ''); });
         continue;
       }
+      // Resolve product photos only after the catalog item is in scope.
+      // Avoid a request for the literal template variable while parsing HTML.
+      if (tag === 'img' && name === 'data-photo') {
+        el.src = interpText(value, scope);
+        continue;
+      }
       if (name.startsWith('hint-')) continue;
       el.setAttribute(name, interpText(value, scope));
     }
