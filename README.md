@@ -1,6 +1,6 @@
 # MÖOI Petit · ¿Hielo o canela?
 
-Propuesta privada para Alcalá 105, Madrid. Parte de la [web de MÖOI en GitHub Pages](https://maxnodo.github.io/mooi-madrid-mvp/), versión `21c0473`. Esta adaptación se puede probar con `python3 -m http.server 3000` desde la carpeta descomprimida, en [localhost](http://localhost:3000/).
+[Ver la demo de MÖOI Petit en GitHub Pages](https://maxnodo.github.io/mooi-madrid-mvp/). Esta adaptación se puede probar con `python3 -m http.server 3000` desde la carpeta descomprimida, en [localhost](http://localhost:3000/).
 
 ## Probar la portada
 
