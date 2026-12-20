@@ -28,6 +28,8 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
+  // Keep the weather panel and its controls alive while the cart or chat redraws.
+  const persistentNodes = new WeakMap();
   function renderNode(node, scope, out, inSvg) {
     if (node.nodeType === Node.TEXT_NODE) {
       const t = document.createTextNode(interpText(node.textContent, scope));
@@ -37,6 +39,11 @@
     if (node.nodeType !== Node.ELEMENT_NODE) return;
     const tag = node.tagName.toLowerCase();
 
+    if (node.hasAttribute('data-persist')) {
+      if (!persistentNodes.has(node)) persistentNodes.set(node, node.cloneNode(true));
+      out.appendChild(persistentNodes.get(node));
+      return;
+    }
     if (tag === 'helmet') {
       // ya movido al head en el arranque
       return;
@@ -86,7 +93,7 @@
         continue;
       }
       if (name.startsWith('hint-')) continue;
-      el.setAttribute(name, interpText(value, scope));
+      el.setAttribute(name === 'data-cx' ? 'cx' : name, interpText(value, scope));
     }
     Array.from(node.childNodes).forEach(c => renderNode(c, scope, el, svgNow));
     out.appendChild(el);

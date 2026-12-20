@@ -2,16 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>MÖOI Madrid — Web MVP (demo)</title>
+<title>MÖOI Petit · Alcalá 105, Madrid</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%225%22 y=%2225%22 width=%2290%22 height=%2250%22 fill=%22none%22 stroke=%22black%22 stroke-width=%228%22/><text x=%2250%22 y=%2262%22 font-size=%2230%22 font-weight=%22bold%22 text-anchor=%22middle%22 font-family=%22Helvetica%22>MO</text></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Conoce MÖOI Petit en Alcalá 105, Madrid. Descubre el local, la carta y la pastelería de MÖOI Market.">
 <meta property="og:title" content="MÖOI Petit · Alcalá 105, Madrid">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://maxnodo.github.io/mooi-madrid-mvp/assets/portada.png">
-<meta property="og:image:alt" content="Tarta de chocolate con frutos rojos de MÖOI">
-<link rel="preload" as="image" href="./assets/portada.png">
-<script src="./support.js?v=mooi-fotos"></script>
+<meta property="og:image" content="https://maxnodo.github.io/mooi-madrid-mvp/assets/iced-latte.jpeg">
+<meta property="og:image:alt" content="Cafés con hielo en MÖOI Petit, Alcalá 105">
+<link rel="preload" as="image" href="./assets/iced-latte.jpeg">
+<link rel="stylesheet" href="./momentos.css">
+<script defer src="./momentos.js"></script>
+<script src="./support.js?v=momentos-1"></script>
 </head>
 <body>
 <x-dc>
@@ -29,7 +31,6 @@ html{scroll-padding-top:82px}
 .marca{display:block;width:104px;height:58px;position:relative;overflow:hidden;mix-blend-mode:multiply}
 .marca img{width:128%;height:auto;position:absolute;left:-14%;top:50%;transform:translateY(-50%);filter:contrast(1.13)}
 .foto{display:block;width:100%;height:100%;object-fit:cover;box-sizing:border-box}
-#hero{object-position:center 42%}
 #local-1{object-position:50% 57%}
 #local-2{object-position:center 65%}
 #jessica-foto{object-position:50% 0%}
@@ -41,18 +42,12 @@ header>div{padding-block:10px!important}
 header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
 @media(max-width:1150px){header>div{padding-inline:20px!important;gap:14px!important}header nav{font-size:13px!important;gap:14px!important}}
 @media(min-width:821px) and (max-width:1060px){
-  #inicio>div,#quienes-somos>div,#jessica>div{grid-template-columns:1fr 1fr!important;gap:32px!important}
-  #inicio>div>div:first-child{height:490px!important}
-  #inicio h1{font-size:44px!important}
+  #quienes-somos>div,#jessica>div{grid-template-columns:1fr 1fr!important;gap:32px!important}
   #local .reveal>div,#como-funciona .reveal>div{grid-template-columns:repeat(3,1fr)!important}
 }
 @media(min-width:600px) and (max-width:1060px){#market .reveal>div{grid-template-columns:repeat(2,1fr)!important;gap:32px!important}}
 @media(max-width:820px){
-  #inicio>div{padding:24px 22px 48px!important;gap:28px!important}
-  #inicio>div>div:first-child{height:clamp(260px,84vw,460px)!important}
-  #inicio h1{font-size:clamp(36px,9vw,48px)!important;line-height:1.04!important;margin-bottom:16px!important}
-  #inicio a{padding-inline:20px!important;justify-content:center}
-  #inicio p:last-child,footer div{overflow-wrap:anywhere}
+  footer div{overflow-wrap:anywhere}
   #local,#quienes-somos,#jessica,#market{padding:52px 22px!important}
   #local .reveal>div>div:has(.foto),#quienes-somos .reveal>div:has(.foto),#jessica .reveal>div:has(.foto){height:clamp(270px,88vw,450px)!important}
   #local #local-3{object-position:center}
@@ -63,7 +58,6 @@ header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
 }
 @media(max-width:380px){
   header>div{padding-inline:14px!important}
-  #inicio a{padding-inline:12px!important;font-size:14px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{animation:none}}
 </style>
@@ -179,25 +173,42 @@ header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
   <div style="position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:80;background:#000;color:#fff;padding:12px 22px;font-size:14px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.25)">{{ toastText }}</div>
 </sc-if>
 
-<section id="inicio">
-  <div class="reveal" style="max-width:1280px;margin:0 auto;padding:64px 32px 72px;display:grid;grid-template-columns:{{ heroCols }};gap:56px;align-items:center">
-    <div style="position:relative;height:{{ heroPhotoH }};min-width:0;order:{{ heroPhotoOrder }}">
-      <img class="foto" id="hero" fetchpriority="high" width="625" height="650" src="./assets/portada.png" alt="Tarta de chocolate con crema, arándanos, moras y frambuesas">
-    </div>
-    <div style="min-width:0;order:{{ heroTextOrder }}">
-      <p style="margin:0 0 8px;font-size:15px;color:#B8422F;font-weight:700">mooi · /ˈmoːi/ · adjetivo, neerlandés: encantador</p>
-      <h1 style="margin:0 0 24px;font-size:56px;font-weight:700;line-height:1.02;letter-spacing:-.015em;text-wrap:balance">Möoi es mucho más que un restaurant</h1>
-      <p style="margin:0 0 34px;font-size:16px;font-weight:300;line-height:1.7;color:#3F3F3F;max-width:460px">Cocina artesanal sin aditivos ni conservantes, pastelería hecha cada mañana y un lugar pensado para quedarse. En la calle Alcalá 105, barrio de Salamanca.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
-        <a href="#carta" style="background:#000;color:#fff;padding:15px 32px;font-size:15px;font-weight:700;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center" style-hover="background:#D55042;color:#fff">Ver la carta</a>
-        <a href="#reservar" style="border:2px solid #000;padding:13px 32px;font-size:15px;font-weight:700;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Reservar mesa</a>
+<section id="inicio" data-persist aria-label="Recomendaciones de MÖOI">
+  <div class="moment">
+    <div class="scene">
+      <div class="photos">
+        <img fetchpriority="high" src="./assets/iced-latte.jpeg" alt="Dos cafés con hielo en una bandeja de MÖOI" class="visible">
       </div>
-      <p style="margin:40px 0 0;font-size:14px;color:#B8422F;font-weight:700">#möoiencanta&ensp;#möoimasqueunrestaurante&ensp;#möoicerca</p>
+      <div class="showers" aria-hidden="true"></div>
+      <div class="forecast">
+        <div class="degrees"><span class="condition-icon"></span><strong></strong></div>
+        <div class="place"><b>Alcalá 105, Madrid</b><span></span></div>
+        <small>Demo</small>
+      </div>
+    </div>
+    <div class="moment-copy">
+      <div class="eyebrow"><svg viewBox="-21 -21 42 42" aria-hidden="true"><use href="#mo-flor" fill="currentColor"></use></svg><span></span></div>
+      <div class="suggestion" aria-live="polite" aria-atomic="true">
+        <h1><span>¿Hielo o</span> <em>canela?</em></h1>
+        <p></p>
+      </div>
+      <div class="moment-links">
+        <a class="to-menu" href="#carta"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"></path></svg></a>
+        <a href="#carta" class="drinks">Ver bebidas</a>
+        <button class="book" type="button" data-book>Reservar mesa</button>
+      </div>
     </div>
   </div>
-  <svg style="display:block;width:100%;height:64px;background:#F5E9DB" aria-hidden="true"><rect width="100%" height="100%" fill="url(#trama-coral)"></rect></svg>
+  <div class="experience">
+    <div class="controls">
+      <div class="periods" role="group" aria-label="Momento del día"></div>
+      <div class="skies" role="group" aria-label="Tiempo de la demo"></div>
+      <button type="button" class="live" aria-pressed="false">Ahora</button>
+    </div>
+    <div class="source" role="status"></div>
+  </div>
+  <svg class="trim" aria-hidden="true"><rect width="100%" height="100%" fill="url(#trama-coral)"></rect></svg>
 </section>
-
 <section id="como-funciona" style="background:#F5E9DB;padding:72px 32px 80px">
   <div class="reveal" style="max-width:1280px;margin:0 auto;text-align:center">
     <h2 style="margin:0 0 48px;font-size:34px;font-weight:700;letter-spacing:-.01em">Cómo funciona</h2>
@@ -205,7 +216,7 @@ header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
       <sc-for list="{{ pasos }}" as="paso" hint-placeholder-count="3">
         <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
           <svg width="84" height="96" viewBox="0 0 84 96" aria-hidden="true">
-            <sc-for list="{{ paso.dots }}" as="d" hint-placeholder-count="1"><circle cx="{{ d.x }}" cy="10" r="5" fill="#000"></circle></sc-for>
+            <sc-for list="{{ paso.dots }}" as="d" hint-placeholder-count="1"><circle data-cx="{{ d.x }}" cy="10" r="5" fill="#000"></circle></sc-for>
             <circle cx="42" cy="58" r="34" fill="none" stroke="#000" stroke-width="5"></circle>
             <text x="42" y="70" text-anchor="middle" font-size="34" font-weight="700" font-family="Helvetica, Arial, sans-serif" fill="#000">{{ paso.n }}</text>
           </svg>
@@ -266,9 +277,9 @@ header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
     <p style="margin:0 auto 36px;max-width:520px;font-size:16px;font-weight:300;line-height:1.7;color:#3F3F3F;text-align:center">Platos de ejemplo — la carta definitiva se volcará del menú oficial.</p>
     <div style="position:sticky;top:73px;z-index:10;background:rgba(255,255,255,.97);border-bottom:2px solid #000;margin-bottom:28px;position:sticky">
       <div style="position:relative">
-        <div style="{{ tabsWrapStyle }}">
+        <div class="menu-choices" style="{{ tabsWrapStyle }}">
           <sc-for list="{{ categorias }}" as="cat" hint-placeholder-count="4">
-            <button onClick="{{ cat.select }}" style="{{ cat.tabStyle }}">{{ cat.nombre }}</button>
+            <button aria-pressed="{{ cat.active }}" onClick="{{ cat.select }}" style="{{ cat.tabStyle }}">{{ cat.nombre }}</button>
           </sc-for>
         </div>
         <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
@@ -278,8 +289,9 @@ header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
     </div>
     <div style="display:flex;flex-direction:column">
       <sc-for list="{{ platos }}" as="plato" hint-placeholder-count="5">
-        <div style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid #E6E6E6">
+        <div class="dish" style="display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid #E6E6E6">
           <div style="flex:1;min-width:0">
+            <sc-if value="{{ plato.featured }}"><span class="pick">Te recomendamos</span></sc-if>
             <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
               <h3 style="margin:0;font-size:17px;font-weight:700">{{ plato.nombre }}</h3>
               <sc-for list="{{ plato.tags }}" as="tag" hint-placeholder-count="0">
@@ -350,8 +362,8 @@ header nav{gap:clamp(14px,1.65vw,24px)!important;white-space:nowrap}
 <section id="reservar" style="padding:88px 32px;text-align:center">
   <div class="reveal" style="max-width:520px;margin:0 auto">
     <h2 style="margin:0 0 16px;font-size:34px;font-weight:700;letter-spacing:-.01em">Reserva tu mesa</h2>
-    <p style="margin:0 0 32px;font-size:16px;font-weight:300;line-height:1.7;color:#3F3F3F">Te esperamos en Alcalá 105. Reserva online o llámanos; también atendemos sin reserva según disponibilidad.</p>
-    <a href="#" style="display:inline-flex;align-items:center;background:#000;color:#fff;padding:16px 42px;min-height:44px;box-sizing:border-box;font-size:15px;font-weight:700" style-hover="background:#D55042;color:#fff">Reservar online</a>
+    <p style="margin:0 0 32px;font-size:16px;font-weight:300;line-height:1.7;color:#3F3F3F">Elige una fecha y cuántos sois para planear tu visita a Alcalá 105. Esta demo no realiza reservas.</p>
+    <button class="reserve-start" type="button" data-book>Reservar mesa</button>
   </div>
 </section>
 
@@ -451,7 +463,14 @@ class Component extends DCLogic {
       { nombre: 'Hummus con crudités y pan plano', desc: 'Garbanzo, tahini y pimentón ahumado.', precio: 8.5, tags: ['V'] },
       { nombre: 'Tabla de quesos artesanales', desc: 'Selección nacional con membrillo y frutos secos.', precio: 14.0, tags: ['VG'] },
     ]},
-    { nombre: 'Pastry & Mini Cakes', platos: [
+    { nombre: 'Bebidas', platos: [
+      { nombre: 'Iced latte', desc: 'Café con hielo y leche o bebida vegetal.', tags: [] },
+      { nombre: 'Cacao latte', desc: 'Cacao amargo con un toque de canela. Caliente o frío.', tags: [] },
+      { nombre: 'Café con leche', desc: 'Café con leche cremosa.', tags: [] },
+    ]},
+    { nombre: 'Tartas y pastelería', platos: [
+      { nombre: 'Cheesecake de dulce de leche', desc: 'Tarta de queso con dulce de leche sobre una base de masa suave.', tags: [] },
+      { nombre: 'Cheesecake de frutos rojos', desc: 'Tarta de queso con mermelada de frutos rojos.', tags: [] },
       { nombre: 'Bundt cake de limón (porción)', desc: 'Nuestro clásico, con glaseado de limón.', precio: 4.8, tags: ['VG'] },
       { nombre: 'Mini carrot cake', desc: 'Con frosting de queso.', precio: 4.5, tags: ['VG'] },
       { nombre: 'Brownie 70%', desc: 'Con nueces pecanas.', precio: 4.2, tags: ['VG', 'GF'] },
@@ -465,6 +484,20 @@ class Component extends DCLogic {
     { id: 'info', label: 'Horario y dirección' },
   ];
   componentDidMount() {
+    this.selectCategory = (cat, featured = '') => {
+      if (cat < 0) return;
+      this.setState({ cat, featured, menuOpen: false, cartOpen: false });
+      const tabs = document.querySelector('.menu-choices');
+      const active = tabs.querySelector('[aria-pressed="true"]');
+      tabs.scrollLeft = active.offsetLeft - 16;
+      active.focus({preventScroll:true});
+    };
+    this.openCategory = ({detail}) => this.selectCategory(
+      this.carta.findIndex(c => c.nombre === detail.category), detail.featured
+    );
+    this.clearFeatured = () => { if(this.state.featured) this.setState({ featured: '' }); };
+    document.addEventListener('mooi:clear', this.clearFeatured);
+    document.addEventListener('mooi:menu', this.openCategory);
     this.mq = window.matchMedia('(max-width: 1060px)');
     this.onMq = () => this.setState({ mobile: this.mq.matches });
     this.mq.addEventListener('change', this.onMq);
@@ -473,6 +506,8 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this.onKey);
   }
   componentWillUnmount() {
+    document.removeEventListener('mooi:clear', this.clearFeatured);
+    document.removeEventListener('mooi:menu', this.openCategory);
     if (this.mq) this.mq.removeEventListener('change', this.onMq);
     document.removeEventListener('keydown', this.onKey);
   }
@@ -554,9 +589,6 @@ class Component extends DCLogic {
     const showChat = this.props.showChat ?? true;
     return {
       isMobile: m, isDesktop: !m,
-      heroCols: m ? '1fr' : '1.05fr .95fr',
-      heroPhotoH: m ? '320px' : '600px',
-      heroPhotoOrder: 1,
       heroTextOrder: 2,
       quienesCols: m ? '1fr' : '.9fr 1.1fr',
       jessicaCols: m ? '1fr' : '1fr 1.2fr',
@@ -579,13 +611,14 @@ class Component extends DCLogic {
         { n: '3', titulo: '¡A disfrutar!', desc: 'Te lo llevamos a la mesa o te lo preparamos para llevar.', dots: [{ x: 26 }, { x: 42 }, { x: 58 }] },
       ],
       categorias: this.carta.map((c, i) => ({
-        nombre: c.nombre,
-        select: () => this.setState({ cat: i }),
+        nombre: c.nombre, active: i === this.state.cat,
+        select: () => this.selectCategory(i),
         tabStyle: 'flex:none;cursor:pointer;font-family:inherit;font-size:14px;padding:10px 16px;min-height:44px;transition:all .2s;border:1.5px solid #000;' +
           (i === this.state.cat ? 'background:#000;color:#fff;font-weight:700' : 'background:none;color:#000;font-weight:400'),
       })),
-      platos: cat.platos.map(p => ({
-        nombre: p.nombre, desc: p.desc, precio: this.fmt(p.precio),
+      platos: [...cat.platos].sort((a,b) => Number(b.nombre===this.state.featured)-Number(a.nombre===this.state.featured)).map(p => ({
+        featured: p.nombre === this.state.featured,
+        nombre: p.nombre, desc: p.desc, precio: p.precio == null ? "" : this.fmt(p.precio),
         tags: p.tags.map(t => ({ sigla: t, titulo: this.tagInfo[t] })),
       })),
       products: this.catalog.map(p => ({
@@ -626,5 +659,17 @@ class Component extends DCLogic {
   }
 }
 </script>
+<dialog id="visit" aria-labelledby="visit-title">
+  <form>
+    <button class="dismiss" type="button" aria-label="Cerrar">×</button>
+    <small>MÖOI Petit · Alcalá 105</small>
+    <h2 id="visit-title">Una mesa en MÖOI</h2>
+    <p>Demo de reserva · Madrid</p>
+    <label>Fecha<input type="date" name="date" required></label>
+    <label>Comensales<select name="guests"></select></label>
+    <button type="submit">Consultar disponibilidad</button>
+    <p role="status">No se enviará ninguna solicitud al restaurante.</p>
+  </form>
+</dialog>
 </body>
 </html>
